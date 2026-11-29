@@ -17,6 +17,12 @@ const cases = [
     ['GET', 'https://2s.au/', env, 302, site + '/'],
     ['GET', 'https://staging.2s.au/abcde', { TARGET_ORIGIN: 'https://staging.tada2you.com' }, 302, 'https://staging.tada2you.com/abcde'],
     ['GET', 'https://2s.au/abcde', { TARGET_ORIGIN: 'http://localhost:8787' }, 302, 'http://localhost:8787/abcde'],
+    // A link that kept the end of its sentence: the full stop, a comma, a bracket or a quote is left off.
+    ['GET', 'https://2s.au/abcde.', env, 302, site + '/abcde'],
+    ['GET', 'https://2s.au/abcde),', env, 302, site + '/abcde'],
+    ['GET', 'https://2s.au/abcde!', env, 302, site + '/abcde'],
+    ['GET', 'https://2s.au/abcde%E2%80%9D', env, 302, site + '/abcde'],
+    ['GET', 'https://2s.au/abcde...', env, 302, site + '/abcde'],
     ['GET', 'https://2s.au/' + 'a'.repeat(33), env, 404, null],
     ['GET', 'https://2s.au/a/b', env, 404, null],
     ['GET', 'https://2s.au/a.b', env, 404, null],

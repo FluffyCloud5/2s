@@ -1,8 +1,10 @@
 // 2s.au: the short address printed inside the QR codes. It forwards
 // /<ending> to the same path on the site and stores nothing.
 const HEADERS = { 'cache-control': 'no-store', 'referrer-policy': 'no-referrer', 'x-robots-tag': 'noindex' };
-// Deliberately loose: the site alone decides which endings exist.
-const ENDING = /^\/([A-Za-z0-9-]{1,32})\/?$/;
+// Deliberately loose: the site alone decides which endings exist. A link
+// pasted at the end of a chat message can keep the full stop, a comma, a
+// closing bracket or quote: those marks never belong to an ending and are left off.
+const ENDING = /^\/([A-Za-z0-9-]{1,32})(?:[.,;:!)\]'"*]|%22|%27|%E2%80%9[89CD]|%E2%80%A6)*\/?$/i;
 
 // The site's address from the settings, or null when missing or malformed.
 export function targetOrigin(env) {
