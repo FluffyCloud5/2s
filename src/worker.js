@@ -4,6 +4,11 @@ const HEADERS = { 'cache-control': 'no-store', 'referrer-policy': 'no-referrer',
 // Deliberately loose: the site alone decides which endings exist. A link
 // pasted at the end of a chat message can keep the full stop, a comma, a
 // closing bracket or quote: those marks never belong to an ending and are left off.
+// The site's icons, so a browser or chat app that asks 2s.au itself for an
+// icon gets the tada2you logo instead of "Not found" (Kieran, 6 December).
+// The older iOS name has no file of its own on the site.
+const ICONS = { '/favicon.ico': '/favicon.ico', '/favicon.svg': '/favicon.svg',
+    '/apple-touch-icon.png': '/apple-touch-icon.png', '/apple-touch-icon-precomposed.png': '/apple-touch-icon.png' };
 const ENDING = /^\/([A-Za-z0-9-]{1,32})(?:[.,;:!)\]'"*]|%22|%27|%E2%80%9[89CD]|%E2%80%A6)*\/?$/i;
 
 // The site's address from the settings, or null when missing or malformed.
@@ -28,6 +33,10 @@ export default {
         const target = targetOrigin(env);
         if (pathname === '/health') {
             return reply(JSON.stringify({ ok: !!target, target }) + '\n', target ? 200 : 500, { 'content-type': 'application/json; charset=utf-8' });
+        }
+        if (Object.hasOwn(ICONS, pathname)) {
+            if (!target) return reply('TARGET_ORIGIN is not set\n', 500);
+            return reply(null, 302, { location: target + ICONS[pathname] });
         }
         const ending = pathname === '/' ? [null, ''] : pathname.match(ENDING);
         if (!ending) return reply('Not found\n', 404);

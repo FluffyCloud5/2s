@@ -38,6 +38,12 @@ const cases = [
     ['GET', 'https://2s.au/health', { TARGET_ORIGIN: 'https://tada2you.com/path' }, 500, null],
     ['GET', 'https://2s.au/health', { TARGET_ORIGIN: 'javascript:alert(1)' }, 500, null],
     ['GET', 'https://2s.au/abcde', {}, 500, null],
+    ['GET', 'https://2s.au/favicon.ico', env, 302, site + '/favicon.ico'],
+    ['HEAD', 'https://2s.au/favicon.svg', env, 302, site + '/favicon.svg'],
+    ['GET', 'https://2s.au/apple-touch-icon.png', env, 302, site + '/apple-touch-icon.png'],
+    ['GET', 'https://2s.au/apple-touch-icon-precomposed.png', env, 302, site + '/apple-touch-icon.png'],
+    ['GET', 'https://2s.au/favicon.ico', {}, 500, null],
+    ['GET', 'https://2s.au/favicon.png', env, 404, null],
     ['GET', 'https://2s.au/robots.txt', {}, 200, null, /^User-agent: \*\nAllow: \/\n$/]
 ];
 
