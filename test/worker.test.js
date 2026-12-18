@@ -15,6 +15,8 @@ const cases = [
     ['GET', 'https://2s.au/abcde?utm=1&next=https://evil.example', env, 302, site + '/abcde'],
     ['GET', 'https://2s.au/' + 'a'.repeat(32), env, 302, site + '/' + 'a'.repeat(32)],
     ['GET', 'https://2s.au/', env, 302, site + '/'],
+    ['GET', 'https://s.2s.au/abcde', { TARGET_ORIGIN: 'https://staging.tada2you.com' }, 302, 'https://staging.tada2you.com/abcde'],
+    // Staging's old short address, kept for codes printed before 18 December 2026.
     ['GET', 'https://staging.2s.au/abcde', { TARGET_ORIGIN: 'https://staging.tada2you.com' }, 302, 'https://staging.tada2you.com/abcde'],
     ['GET', 'https://2s.au/abcde', { TARGET_ORIGIN: 'http://localhost:8787' }, 302, 'http://localhost:8787/abcde'],
     // A link that kept the end of its sentence: the full stop, a comma, a bracket or a quote is left off.
