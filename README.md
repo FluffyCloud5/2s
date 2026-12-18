@@ -21,7 +21,7 @@ It is one small Cloudflare Worker with no database, no cookies and nothing store
 
 - `src/worker.js` is the whole Worker.
 - `test/worker.test.js` is one table of requests and expected answers.
-- `wrangler.toml` holds the two environments: production (`2s.au` to `https://tada2you.com`) and `[env.staging]` (`staging.2s.au` to `https://staging.tada2you.com`).
+- `wrangler.toml` holds the two environments: production (`2s.au` to `https://tada2you.com`) and `[env.staging]` (`s.2s.au`, and the old `staging.2s.au` for codes made before 18 December 2026, to `https://staging.tada2you.com`).
 
 ## Local
 

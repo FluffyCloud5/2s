@@ -12,7 +12,13 @@ TARGET_ORIGIN = "https://tada2you.com"
 [env.staging]
 name = "2s-staging"
 workers_dev = false
-routes = [{ pattern = "staging.2s.au", custom_domain = true }]
+# s.2s.au is staging's short address since 18 December 2026, close to 2s.au
+# in length so staging's QR codes are the same size as production's.
+# staging.2s.au stays attached so codes printed before then still open.
+routes = [
+    { pattern = "s.2s.au", custom_domain = true },
+    { pattern = "staging.2s.au", custom_domain = true },
+]
 
 [env.staging.vars]
 TARGET_ORIGIN = "https://staging.tada2you.com"
