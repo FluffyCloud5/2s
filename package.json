@@ -8,9 +8,9 @@
   "scripts": {
     "dev": "wrangler dev --port 8788 --var TARGET_ORIGIN:http://localhost:8787",
     "test": "node --test",
-    "check": "npm test && wrangler deploy --dry-run --env=\"\" && wrangler deploy --dry-run --env staging",
+    "check": "npm test && wrangler deploy --dry-run --env production && wrangler deploy --dry-run --env staging",
     "deploy:staging": "npm test && wrangler deploy --env staging",
-    "deploy": "npm test && wrangler deploy --env=\"\""
+    "deploy": "npm test && wrangler deploy --env production"
   },
   "devDependencies": {
     "wrangler": "4.151.1"

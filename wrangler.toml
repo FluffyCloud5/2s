@@ -1,9 +1,13 @@
 # 2s.au: the short address inside the QR codes. It forwards to the site.
-name = "2s"
+# Three setups, as in tada2you's wrangler.toml: the top is for this computer only
+# (`npm run dev`; named 2s-local, no address), then [env.staging] and
+# [env.production], always deployed with --env staging or --env production
+# (Kieran, 20 December 2026). A deploy that forgets --env makes only the
+# unreachable 2s-local Worker and never touches 2s.au.
+name = "2s-local"
 main = "src/worker.js"
 compatibility_date = "2025-09-01"
 workers_dev = false
-routes = [{ pattern = "2s.au", custom_domain = true }]
 
 [vars]
 TARGET_ORIGIN = "https://tada2you.com"
@@ -22,3 +26,11 @@ routes = [
 
 [env.staging.vars]
 TARGET_ORIGIN = "https://staging.tada2you.com"
+
+[env.production]
+name = "2s"
+workers_dev = false
+routes = [{ pattern = "2s.au", custom_domain = true }]
+
+[env.production.vars]
+TARGET_ORIGIN = "https://tada2you.com"
