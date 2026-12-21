@@ -57,6 +57,7 @@ for (const [method, address, settings, status, location, body] of cases) {
         assert.equal(response.headers.get('cache-control'), 'no-store');
         assert.equal(response.headers.get('referrer-policy'), 'no-referrer');
         assert.equal(response.headers.get('x-robots-tag'), 'noindex');
+        assert.equal(response.headers.get('strict-transport-security'), 'max-age=15552000; includeSubDomains');
         assert.equal(response.headers.get('set-cookie'), null);
         if (status === 405) assert.equal(response.headers.get('allow'), 'GET, HEAD');
         if (body) assert.match(await response.text(), body);
