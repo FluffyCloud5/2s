@@ -1,0 +1,55 @@
+# The Worker's tests, a dry run of both environments, and a check for packages
+# with known security holes. It is a minute's work, so it runs on GitHub's own
+# machines (Lary-PC's runner belongs to the tada2you repository).
+#
+# Nothing here ever holds up a merge (Kieran: merge at once, checks report
+# afterwards). No check is required on main.
+#
+#   pull request  everything, on the pull request's code.
+#   main          after each merge, and every day at 16:40 UTC even when nothing
+#                 changed, since new security holes are published all the time.
+#   by hand       from the Actions tab.
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '40 16 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+      - run: npm ci
+      # The tests, then a dry run of production and staging: nothing is deployed.
+      - run: npm run check
+
+  # Packages with a known security hole (docs/updates.md), read from
+  # package-lock.json alone, so nothing is installed. High and critical holes
+  # turn it red; a security fix from Dependabot usually follows within the hour
+  # and merges itself.
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+      - name: Known security holes in the packages
+        run: npm audit --audit-level=high --package-lock-only

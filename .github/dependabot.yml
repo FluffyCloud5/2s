@@ -1,0 +1,39 @@
+# Dependabot keeps the one npm package here (Wrangler, the deploy tool) and the
+# GitHub Actions the workflows use up to date, the same way as in tada2you
+# (Kieran, 19 December 2026: packages stay up to date without him pressing
+# anything, and a hijacked package gets as little chance as possible).
+#  - Security fixes come at once, each in its own pull request (Dependabot
+#    security updates, switched on in the repository's settings); the wait
+#    below never holds them back.
+#  - Everything else waits until a version has been out for 7 days, since a
+#    hijacked version is almost always caught and pulled within hours or days,
+#    then comes as one weekly pull request ("packages" group).
+#  - Big version jumps (major) come one by one, outside the group.
+# .github/workflows/dependabot-merge.yml squash-merges the weekly group and the
+# security fixes once their "Tests" run passes; a big jump, an Actions update,
+# or one whose tests fail waits for the weekly Claude check (docs/updates.md).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    labels: [dependencies]
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      packages:
+        applies-to: version-updates
+        update-types: [minor, patch]
+    labels: [dependencies]
+    commit-message:
+      prefix: Packages
