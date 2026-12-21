@@ -1,12 +1,12 @@
 # 2s
 
-The short address inside Tada2you QR codes. A code holds `https://2s.au/<ending>`; this Worker forwards it to `https://tada2you.com/<ending>`, where the site shows the card.
+The short address inside Tada2you QR codes. A code holds `HTTPS://2S.AU/<ENDING>`, all in capitals, which a QR code stores in less space; this Worker forwards it to `https://tada2you.com/<ending>`, where the site shows the card.
 
 It is one small Cloudflare Worker with no database, no cookies and nothing stored.
 
 | Request | Answer |
 |---|---|
-| `GET` or `HEAD` `/<ending>` (letters, digits, hyphen, up to 32) | 302 to `TARGET_ORIGIN/<ending in lower case>` |
+| `GET` or `HEAD` `/<ending>` (letters, digits, hyphen, up to 32) | 302 to `TARGET_ORIGIN/<ending as it came>`; the site forwards to its one spelling |
 | `/` | 302 to `TARGET_ORIGIN/` |
 | `/health` | 200 with the target; 500 if `TARGET_ORIGIN` is missing or malformed |
 | `/robots.txt` | allow all bots, so chat apps show a shared link's preview |

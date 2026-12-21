@@ -46,6 +46,8 @@ export default {
         if (!ending) return reply('Not found\n', 404);
         if (!target) return reply('TARGET_ORIGIN is not set\n', 500);
         // 302, never 301: the destination must stay changeable. Query strings are dropped.
-        return reply(null, 302, { location: target + '/' + ending[1].toLowerCase() });
+        // The ending goes on as it came: the site answers at one spelling of each address
+        // (a card's in capitals, as in its QR code) and forwards any other to it.
+        return reply(null, 302, { location: target + '/' + ending[1] });
     }
 };
