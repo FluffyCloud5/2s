@@ -1,6 +1,10 @@
 // 2s.au: the short address printed inside the QR codes. It forwards
 // /<ending> to the same path on the site and stores nothing.
-const HEADERS = { 'cache-control': 'no-store', 'referrer-policy': 'no-referrer', 'x-robots-tag': 'noindex' };
+// strict-transport-security: a browser that has opened one 2s.au link asks only over https from
+// then on, for 180 days, as the site itself says for its own address (tada2you src/worker.js).
+// Without it, a later plain http:// link on a hostile Wi-Fi could be sent anywhere (testing
+// round 3, 21 December 2026). Every name under 2s.au (s.2s.au, staging.2s.au) is https too.
+const HEADERS = { 'cache-control': 'no-store', 'referrer-policy': 'no-referrer', 'x-robots-tag': 'noindex', 'strict-transport-security': 'max-age=15552000; includeSubDomains' };
 // Deliberately loose: the site alone decides which endings exist. A link
 // pasted at the end of a chat message can keep the full stop, a comma, a
 // closing bracket or quote: those marks never belong to an ending and are left off.
