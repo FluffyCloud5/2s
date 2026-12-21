@@ -8,6 +8,7 @@ name = "2s-local"
 main = "src/worker.js"
 compatibility_date = "2025-09-01"
 workers_dev = false
+preview_urls = false
 
 [vars]
 TARGET_ORIGIN = "https://tada2you.com"
@@ -16,6 +17,7 @@ TARGET_ORIGIN = "https://tada2you.com"
 [env.staging]
 name = "2s-staging"
 workers_dev = false
+preview_urls = false
 # s.2s.au is staging's short address since 18 December 2026, close to 2s.au
 # in length so staging's QR codes are the same size as production's.
 # staging.2s.au stays attached so codes printed before then still open.
@@ -30,6 +32,7 @@ TARGET_ORIGIN = "https://staging.tada2you.com"
 [env.production]
 name = "2s"
 workers_dev = false
+preview_urls = false
 routes = [{ pattern = "2s.au", custom_domain = true }]
 
 [env.production.vars]
